@@ -67,7 +67,7 @@ public class Main extends Activity {
     TextView t = new TextView(this); t.setText(text); t.setTextSize(15); t.setTextIsSelectable(true); t.setPadding(40, 24, 40, 24);
     ScrollView s = new ScrollView(this); s.addView(t);
     new AlertDialog.Builder(this).setView(s).setPositiveButton("Tutup", null)
-        .setNeutralButton("Salin", (d, w) -> getSystemService(ClipboardManager.class)
+        .setNeutralButton("Salin", (d, w) -> getSystemService(android.content.ClipboardManager.class)
             .setPrimaryClip(ClipData.newPlainText("flow", text))).show();
   }
   void exportCa() {
