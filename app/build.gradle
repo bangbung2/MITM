@@ -1,0 +1,9 @@
+plugins { id 'com.android.application' version '8.5.2' }
+android {
+  namespace 'id.mitmlite'; compileSdk 34
+  defaultConfig { applicationId 'id.mitmlite'; minSdk 29; targetSdk 34; versionCode 1; versionName '1.0' }
+  buildTypes { release { minifyEnabled true; signingConfig signingConfigs.debug
+    proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'rules.pro' } }
+  packaging { resources { excludes += ['META-INF/**', 'org/bouncycastle/**/*.properties'] } }
+}
+dependencies { implementation 'org.bouncycastle:bcpkix-jdk18on:1.78.1' }
